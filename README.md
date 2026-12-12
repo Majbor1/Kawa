@@ -34,6 +34,10 @@ GitHub Pages udostępnia statyczną stronę bez opłat. Dziennik i galeria dzia�
 
 Po pierwszym otwarciu aplikacja zapisuje podstawowe pliki do pracy offline. Wpisy dziennika i dodane zdjęcia pozostają na tym iPhonie w Safari także po odświeżeniu. Wyczyszczenie danych witryny może je usunąć. Galeria przyjmuje zdjęcia z biblioteki iPhone'a; przy wielu dużych plikach wybieraj mniejsze zdjęcia, aby oszczędzać pamięć urządzenia.
 
+Po każdym zapisaniu parzenia aplikacja pobiera plik `kawa-dziennik-....json` z kopią wpisów i list palarni oraz kaw. Na iPhonie zachowaj go w aplikacji **Pliki**, najlepiej w iCloud Drive. Aby odzyskać wpisy, wejdź w **Dziennik → Przywróć dziennik z kopii** i wybierz plik. Przywracanie zastępuje aktualny dziennik. Automatyczna kopia obejmuje wpisy i listy kaw, nie zdjęcia z galerii. Przeglądarka pobiera nowy plik przy każdym zapisie — nie nadpisuje po cichu poprzedniej kopii.
+
+W dzienniku dodaj palarnię i jej kawy przyciskami **Dodaj palarnię** i **Dodaj kawę**. Lista jest zapisywana lokalnie. Po zapisaniu parzenia formularz domyślnie wybierze tę samą palarnię i kawę następnym razem.
+
 ## Jak działa ocena espresso
 
 Wpisz dozę kawy, uzysk naparu, czas ekstrakcji i ustawienie młynka. Aplikacja porównuje wynik z orientacyjnym punktem wyjścia 1:2 i 25–35 sekund, a następnie podpowiada kierunek korekty. Zakresy są orientacyjne — ziarna, ekspres i młynek wpływają na wynik, więc smak pozostaje najważniejszy. Skala ustawienia młynka jest zapisywana dla Twoich notatek; aplikacja nie zakłada, że ten sam numer oznacza to samo w każdym młynku.

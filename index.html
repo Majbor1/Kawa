@@ -34,7 +34,7 @@
       <div class="page-title"><p class="eyebrow">ZAPISUJ I ODKRYWAJ</p><h1>Dziennik <em>parzeń</em></h1><p class="muted">Małe zmiany, wielka różnica w filiżance.</p></div>
       <form class="form-card" id="brew-form">
         <div class="form-title"><h2>Nowe parzenie</h2><span class="date-chip" id="today"></span></div>
-        <label for="bean">Ziarna</label><input id="bean" type="text" placeholder="np. Etiopia Guji" required maxlength="60">
+        <div class="two-cols catalog-fields"><div><label for="roastery">Palarnia</label><select id="roastery" required><option value="">Wybierz palarnię</option></select><button class="text-button catalog-add" id="add-roastery" type="button">＋ Dodaj palarnię</button></div><div><label for="bean">Kawa</label><select id="bean" required disabled><option value="">Najpierw wybierz palarnię</option></select><button class="text-button catalog-add" id="add-bean" type="button" disabled>＋ Dodaj kawę</button></div></div>
         <div class="two-cols"><div><label for="brew-coffee">Doza kawy <span class="unit">g</span></label><input id="brew-coffee" type="number" min="1" step="0.1" placeholder="18" required inputmode="decimal"></div><div><label for="brew-yield">Uzysk <span class="unit">g</span></label><input id="brew-yield" type="number" min="1" step="0.1" placeholder="36" required inputmode="decimal"></div></div>
         <div class="two-cols"><div><label for="brew-time">Czas ekstrakcji <span class="unit">sek</span></label><input id="brew-time" type="number" min="1" step="1" placeholder="28" required inputmode="numeric"></div><div><label for="brew-grind">Mielenie / ustawienie młynka</label><input id="brew-grind" type="text" placeholder="np. 4,5" maxlength="40"></div></div>
         <label for="method">Metoda</label><select id="method"><option>Espresso</option><option>Inna</option></select>
@@ -42,6 +42,7 @@
         <button class="button button-dark full" type="submit">Zapisz parzenie <span>＋</span></button>
       </form>
       <div class="section-heading journal-heading"><div><p class="eyebrow">TWOJE HISTORIE</p><h2 id="entry-count">Ostatnie parzenia</h2></div><button class="text-button" id="clear-entries" type="button" hidden>Wyczyść</button></div>
+      <div class="backup-tools"><p>Przy każdym zapisie pobierze się kopia dziennika. Zachowaj ją w aplikacji Pliki lub iCloud Drive.</p><label class="text-button restore-button" for="restore-input">Przywróć dziennik z kopii</label><input id="restore-input" class="visually-hidden" type="file" accept="application/json,.json"></div>
       <div id="entries" class="entries"></div>
     </section>
 

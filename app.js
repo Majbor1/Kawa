@@ -68,10 +68,65 @@ function evaluateShot() {
 document.querySelectorAll('.espresso-input').forEach((input) => input.addEventListener('input', evaluateShot));
 
 const storageKey = 'kawa-brew-journal-v1';
+const catalogKey = 'kawa-coffee-catalog-v1';
+const lastCoffeeKey = 'kawa-last-coffee-v1';
 function readEntries() {
   try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
   catch { return []; }
 }
+function readCatalog() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(catalogKey) || '{"roasters":{}}');
+    return saved && saved.roasters && typeof saved.roasters === 'object' ? saved : { roasters: {} };
+  } catch { return { roasters: {} }; }
+}
+function writeCatalog(catalog) { localStorage.setItem(catalogKey, JSON.stringify(catalog)); }
+function readLastCoffee() {
+  try { return JSON.parse(localStorage.getItem(lastCoffeeKey) || '{}'); }
+  catch { return {}; }
+}
+function populateBeanOptions(roastery, selectedBean = '') {
+  const beanSelect = $('#bean');
+  const addBean = $('#add-bean');
+  const coffees = readCatalog().roasters[roastery] || [];
+  beanSelect.replaceChildren(new Option(roastery ? 'Wybierz kawę' : 'Najpierw wybierz palarnię', ''));
+  coffees.forEach((coffee) => beanSelect.add(new Option(coffee, coffee)));
+  beanSelect.disabled = !roastery;
+  addBean.disabled = !roastery;
+  if (selectedBean && coffees.includes(selectedBean)) beanSelect.value = selectedBean;
+}
+function populateCatalog(selectedRoastery = '', selectedBean = '') {
+  const select = $('#roastery');
+  select.replaceChildren(new Option('Wybierz palarnię', ''));
+  Object.keys(readCatalog().roasters).forEach((name) => select.add(new Option(name, name)));
+  if (selectedRoastery && Object.hasOwn(readCatalog().roasters, selectedRoastery)) select.value = selectedRoastery;
+  populateBeanOptions(select.value, selectedBean);
+}
+$('#roastery').addEventListener('change', () => populateBeanOptions($('#roastery').value));
+$('#add-roastery').addEventListener('click', () => {
+  const name = prompt('Podaj nazwę palarni:');
+  if (!name?.trim()) return;
+  const catalog = readCatalog();
+  const existing = Object.keys(catalog.roasters).find((item) => item.toLocaleLowerCase('pl') === name.trim().toLocaleLowerCase('pl'));
+  const roastery = existing || name.trim().slice(0, 60);
+  catalog.roasters[roastery] ||= [];
+  writeCatalog(catalog);
+  populateCatalog(roastery);
+});
+$('#add-bean').addEventListener('click', () => {
+  const roastery = $('#roastery').value;
+  if (!roastery) return;
+  const name = prompt(`Dodaj kawę z palarni „${roastery}”:`);
+  if (!name?.trim()) return;
+  const catalog = readCatalog();
+  const coffees = catalog.roasters[roastery] || [];
+  const existing = coffees.find((item) => item.toLocaleLowerCase('pl') === name.trim().toLocaleLowerCase('pl'));
+  const coffee = existing || name.trim().slice(0, 60);
+  if (!existing) coffees.push(coffee);
+  catalog.roasters[roastery] = coffees;
+  writeCatalog(catalog);
+  populateCatalog(roastery, coffee);
+});
 function renderEntries() {
   const entries = readEntries();
   $('#entry-count').textContent = entries.length ? `Ostatnie parzenia · ${entries.length}` : 'Ostatnie parzenia';
@@ -80,13 +135,36 @@ function renderEntries() {
     const isLegacyBrew = entry.yield === undefined && entry.water !== undefined;
     const output = entry.yield ?? entry.water ?? '—';
     const grind = entry.grind ? `<span><b>${escapeHTML(entry.grind)}</b> mielenie</span>` : '';
-    return `<article class="entry"><div class="entry-top"><div><h3>${escapeHTML(entry.bean)}</h3><span class="entry-date">${escapeHTML(entry.date)}</span></div><span class="entry-method">${escapeHTML(entry.method || 'Espresso')}</span></div>
+    const roasteryLine = entry.roastery ? `<span class="entry-roastery">${escapeHTML(entry.roastery)}</span>` : '';
+    return `<article class="entry"><div class="entry-top"><div>${roasteryLine}<h3>${escapeHTML(entry.bean)}</h3><span class="entry-date">${escapeHTML(entry.date)}</span></div><span class="entry-method">${escapeHTML(entry.method || 'Espresso')}</span></div>
       <div class="entry-stats"><span><b>${escapeHTML(entry.coffee)} g</b> ${isLegacyBrew ? 'kawa' : 'doza'}</span><span><b>${escapeHTML(output)} g</b> ${isLegacyBrew ? 'woda' : 'uzysk'}</span><span><b>${escapeHTML(entry.time)}</b></span>${grind}</div>
       ${entry.notes ? `<p class="entry-notes">${escapeHTML(entry.notes)}</p>` : ''}</article>`;
   }).join('') : '<div class="empty-state">Nie ma jeszcze parzeń. Zapisz pierwszą ekstrakcję i zacznij tworzyć swoją recepturę.</div>';
 }
 
+function downloadJournalBackup(entries) {
+  const backup = {
+    app: 'Kawa',
+    formatVersion: 1,
+    createdAt: new Date().toISOString(),
+    catalog: readCatalog(),
+    entries
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  link.href = url;
+  link.download = `kawa-dziennik-${stamp}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 $('#today').textContent = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
+const previousCoffee = readLastCoffee();
+populateCatalog(previousCoffee.roastery, previousCoffee.bean);
 $('#use-recipe').addEventListener('click', () => {
   $('#brew-coffee').value = $('#shot-dose').value;
   $('#brew-yield').value = $('#shot-yield').value;
@@ -99,19 +177,51 @@ $('#brew-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const date = new Date();
   const entries = readEntries();
+  const roastery = $('#roastery').value;
+  const bean = $('#bean').value;
   entries.unshift({
-    bean: $('#bean').value.trim(), coffee: number($('#brew-coffee').value), yield: number($('#brew-yield').value),
+    roastery, bean, coffee: number($('#brew-coffee').value), yield: number($('#brew-yield').value),
     time: `${number($('#brew-time').value)} sek`, grind: $('#brew-grind').value.trim(),
     method: $('#method').value, notes: $('#notes').value.trim(),
     date: date.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })
   });
   try {
     localStorage.setItem(storageKey, JSON.stringify(entries));
+    localStorage.setItem(lastCoffeeKey, JSON.stringify({ roastery, bean }));
+    downloadJournalBackup(entries);
     event.target.reset();
+    populateCatalog(roastery, bean);
     renderEntries();
     showView('journal');
   } catch {
     alert('Nie udało się zapisać. Sprawdź wolne miejsce w pamięci przeglądarki.');
+  }
+});
+$('#restore-input').addEventListener('change', async (event) => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const backup = JSON.parse(await file.text());
+    if (backup.app !== 'Kawa' || !Array.isArray(backup.entries) || !backup.entries.every((entry) => entry && typeof entry.bean === 'string' && typeof entry.date === 'string')) {
+      throw new Error('Nieprawidłowy plik kopii dziennika.');
+    }
+    if (!confirm(`Zastąpić obecny dziennik wpisami z kopii (${backup.entries.length})?`)) return;
+    const catalog = backup.catalog?.roasters ? backup.catalog : readCatalog();
+    backup.entries.forEach((entry) => {
+      if (!entry.roastery || !entry.bean) return;
+      catalog.roasters[entry.roastery] ||= [];
+      if (!catalog.roasters[entry.roastery].includes(entry.bean)) catalog.roasters[entry.roastery].push(entry.bean);
+    });
+    writeCatalog(catalog);
+    localStorage.setItem(storageKey, JSON.stringify(backup.entries));
+    const latest = backup.entries[0];
+    if (latest?.roastery && latest?.bean) localStorage.setItem(lastCoffeeKey, JSON.stringify({ roastery: latest.roastery, bean: latest.bean }));
+    populateCatalog(latest?.roastery, latest?.bean);
+    renderEntries();
+    alert('Dziennik został przywrócony.');
+  } catch (error) {
+    alert(error.message || 'Nie udało się odczytać pliku kopii.');
   }
 });
 $('#clear-entries').addEventListener('click', () => {
