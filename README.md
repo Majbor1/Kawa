@@ -32,6 +32,8 @@ GitHub Pages udostępnia statyczną stronę bez opłat. Dziennik i galeria dzia�
 2. Dotknij przycisku **Udostępnij**.
 3. Wybierz **Dodaj do ekranu początkowego**, potem **Dodaj**.
 
+Aplikacja ma własną ikonę `icon.svg` (favicon) oraz `apple-touch-icon.png` (ikona iPhone'a) i otwiera się domyślnie na ekranie **Dziennik**. Po zmianie ikony istniejący skrót może nadal pokazywać poprzednią grafikę — usuń go z ekranu początkowego i dodaj ponownie, jeśli ikona nie odświeży się sama.
+
 Po pierwszym otwarciu aplikacja zapisuje podstawowe pliki do pracy offline. Wpisy dziennika i dodane zdjęcia pozostają na tym iPhonie w Safari także po odświeżeniu. Wyczyszczenie danych witryny może je usunąć. Galeria przyjmuje zdjęcia z biblioteki iPhone'a; przy wielu dużych plikach wybieraj mniejsze zdjęcia, aby oszczędzać pamięć urządzenia.
 
 Po każdym zapisaniu parzenia aplikacja pobiera plik `kawa-dziennik-....json` z kopią wpisów i list palarni oraz kaw. Na iPhonie zachowaj go w aplikacji **Pliki**, najlepiej w iCloud Drive. Aby odzyskać wpisy, wejdź w **Dziennik → Przywróć dziennik z kopii** i wybierz plik. Przywracanie zastępuje aktualny dziennik. Automatyczna kopia obejmuje wpisy i listy kaw, nie zdjęcia z galerii. Przeglądarka pobiera nowy plik przy każdym zapisie — nie nadpisuje po cichu poprzedniej kopii.
@@ -49,4 +51,4 @@ W zakładce **Galeria** naciśnij **Dodaj zdjęcia**, wybierz zdjęcia latte art
 - `index.html` — ekran startowy, ocena espresso, formularz i galeria zdjęć.
 - `style.css` — prosty, responsywny wygląd.
 - `app.js` — wskazówki ekstrakcji, nawigacja, dziennik i lokalna galeria zdjęć.
-- `manifest.webmanifest`, `sw.js`, `icon.svg` — instalacja PWA, tryb offline i ikona.
+- `manifest.webmanifest`, `sw.js`, `icon.svg`, `apple-touch-icon.png` — instalacja PWA, tryb offline i ikony.

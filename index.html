@@ -8,7 +8,8 @@
   <title>Kawa — kalkulator i dziennik</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +18,7 @@
   </header>
 
   <main>
-    <section class="view active" id="home-view">
+    <section class="view" id="home-view">
       <div class="intro"><p class="eyebrow">TWÓJ MAŁY KAWOWY NOTATNIK</p><h1>Dobra kawa,<br><em>bez zgadywania.</em></h1><p class="muted">Oceń ekstrakcję espresso, zapisuj swoje próby i wracaj do ulubionych receptur.</p></div>
       <div class="quick-card">
         <div class="card-head"><div><p class="eyebrow">SZYBKA OCENA</p><h2>Ekstrakcja espresso</h2></div><span class="bean-icon">✳</span></div>
@@ -31,7 +32,7 @@
       <div class="home-links"><button class="link-card" data-go="journal"><span class="link-icon">＋</span><span><b>Nowe parzenie</b><small>Zapisz recepturę i wrażenia</small></span><span class="arrow">→</span></button><button class="link-card" data-go="gallery"><span class="link-icon flower">✿</span><span><b>Galeria latte art</b><small>Inspiracje do następnej filiżanki</small></span><span class="arrow">→</span></button></div>
     </section>
 
-    <section class="view" id="journal-view">
+    <section class="view active" id="journal-view">
       <div class="page-title"><p class="eyebrow">ZAPISUJ I ODKRYWAJ</p><h1>Dziennik <em>parzeń</em></h1><p class="muted">Małe zmiany, wielka różnica w filiżance.</p></div>
       <form class="form-card" id="brew-form">
         <div class="form-title"><h2>Nowe parzenie</h2><span class="date-chip" id="today"></span></div>
@@ -55,7 +56,7 @@
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="Nawigacja główna"><button class="nav-item active" data-view="home"><span>⌂</span>Start</button><button class="nav-item" data-view="journal"><span>▤</span>Dziennik</button><button class="nav-item" data-view="gallery"><span>✿</span>Galeria</button></nav>
+  <nav class="bottom-nav" aria-label="Nawigacja główna"><button class="nav-item" data-view="home"><span>⌂</span>Start</button><button class="nav-item active" data-view="journal"><span>▤</span>Dziennik</button><button class="nav-item" data-view="gallery"><span>✿</span>Galeria</button></nav>
   <script src="app.js"></script>
 </body>
 </html>
