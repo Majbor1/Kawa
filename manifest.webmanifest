@@ -1,0 +1,14 @@
+{
+  "name": "Kawa — kalkulator i dziennik",
+  "short_name": "Kawa",
+  "description": "Prosty kalkulator proporcji i dziennik kawowy.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ec",
+  "theme_color": "#f6f2ec",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2ec">
+  <meta name="description" content="Prosty kalkulator i dziennik kawowy.">
+  <title>Kawa — kalkulator i dziennik</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Kawa — strona główna"><span class="brand-mark">K</span><span>Kawa<span class="brand-dot">.</span></span></a>
+    <span class="offline-label"><i></i> działa offline</span>
+  </header>
+
+  <main>
+    <section class="view active" id="home-view">
+      <div class="intro"><p class="eyebrow">TWÓJ MAŁY KAWOWY NOTATNIK</p><h1>Dobra kawa,<br><em>bez zgadywania.</em></h1><p class="muted">Oceń ekstrakcję espresso, zapisuj swoje próby i wracaj do ulubionych receptur.</p></div>
+      <div class="quick-card">
+        <div class="card-head"><div><p class="eyebrow">SZYBKA OCENA</p><h2>Ekstrakcja espresso</h2></div><span class="bean-icon">✳</span></div>
+        <div class="two-cols"><div><label for="shot-dose">Doza kawy <span class="unit">g</span></label><input class="espresso-input" id="shot-dose" type="number" min="1" step="0.1" value="18" inputmode="decimal"></div><div><label for="shot-yield">Uzysk espresso <span class="unit">g</span></label><input class="espresso-input" id="shot-yield" type="number" min="1" step="0.1" value="36" inputmode="decimal"></div></div>
+        <div class="two-cols"><div><label for="shot-time">Czas ekstrakcji <span class="unit">sek</span></label><input class="espresso-input" id="shot-time" type="number" min="1" step="1" value="28" inputmode="numeric"></div><div><label for="shot-grind">Młynek / mielenie</label><input class="espresso-input" id="shot-grind" type="text" placeholder="np. 4,5" maxlength="40"></div></div>
+        <div class="target-row">Orientacyjny punkt wyjścia <b>1:2 · 25–35 sek</b></div>
+        <div class="diagnosis" id="diagnosis" aria-live="polite"><span class="diagnosis-mark">✓</span><div><b>W okolicy celu</b><p>Spróbuj espresso. Smak jest ostatecznym testem.</p></div></div>
+        <button class="button button-dark full" id="use-recipe">Zapisz tę ekstrakcję <span>↗</span></button>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">ZACZNIJ TUTAJ</p><h2>Twoja kawa, Twoje zapiski</h2></div></div>
+      <div class="home-links"><button class="link-card" data-go="journal"><span class="link-icon">＋</span><span><b>Nowe parzenie</b><small>Zapisz recepturę i wrażenia</small></span><span class="arrow">→</span></button><button class="link-card" data-go="gallery"><span class="link-icon flower">✿</span><span><b>Galeria latte art</b><small>Inspiracje do następnej filiżanki</small></span><span class="arrow">→</span></button></div>
+    </section>
+
+    <section class="view" id="journal-view">
+      <div class="page-title"><p class="eyebrow">ZAPISUJ I ODKRYWAJ</p><h1>Dziennik <em>parzeń</em></h1><p class="muted">Małe zmiany, wielka różnica w filiżance.</p></div>
+      <form class="form-card" id="brew-form">
+        <div class="form-title"><h2>Nowe parzenie</h2><span class="date-chip" id="today"></span></div>
+        <label for="bean">Ziarna</label><input id="bean" type="text" placeholder="np. Etiopia Guji" required maxlength="60">
+        <div class="two-cols"><div><label for="brew-coffee">Doza kawy <span class="unit">g</span></label><input id="brew-coffee" type="number" min="1" step="0.1" placeholder="18" required inputmode="decimal"></div><div><label for="brew-yield">Uzysk <span class="unit">g</span></label><input id="brew-yield" type="number" min="1" step="0.1" placeholder="36" required inputmode="decimal"></div></div>
+        <div class="two-cols"><div><label for="brew-time">Czas ekstrakcji <span class="unit">sek</span></label><input id="brew-time" type="number" min="1" step="1" placeholder="28" required inputmode="numeric"></div><div><label for="brew-grind">Mielenie / ustawienie młynka</label><input id="brew-grind" type="text" placeholder="np. 4,5" maxlength="40"></div></div>
+        <label for="method">Metoda</label><select id="method"><option>Espresso</option><option>Inna</option></select>
+        <label for="notes">Notatki <span class="unit">opcjonalnie</span></label><textarea id="notes" rows="3" placeholder="Smak, mielenie, co zmienić następnym razem…" maxlength="240"></textarea>
+        <button class="button button-dark full" type="submit">Zapisz parzenie <span>＋</span></button>
+      </form>
+      <div class="section-heading journal-heading"><div><p class="eyebrow">TWOJE HISTORIE</p><h2 id="entry-count">Ostatnie parzenia</h2></div><button class="text-button" id="clear-entries" type="button" hidden>Wyczyść</button></div>
+      <div id="entries" class="entries"></div>
+    </section>
+
+    <section class="view" id="gallery-view">
+      <div class="page-title"><p class="eyebrow">TWOJE ZDJĘCIA</p><h1>Latte <em>art</em></h1><p class="muted">Dodaj zdjęcia swoich wzorów. Zostaną zapisane na tym urządzeniu.</p></div>
+      <label class="button button-dark upload-button" for="photo-input">＋ Dodaj zdjęcia <span>z telefonu</span></label><input id="photo-input" class="visually-hidden" type="file" accept="image/*" multiple>
+      <p class="storage-note" id="gallery-status" aria-live="polite"></p>
+      <div class="gallery user-gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Nawigacja główna"><button class="nav-item active" data-view="home"><span>⌂</span>Start</button><button class="nav-item" data-view="journal"><span>▤</span>Dziennik</button><button class="nav-item" data-view="gallery"><span>✿</span>Galeria</button></nav>
+  <script src="app.js"></script>
+</body>
+</html>
